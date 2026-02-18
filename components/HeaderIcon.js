@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-function HeaderIcon({ press }) {
+function HeaderIcon({ press, name, color }) {
   return (
     <Pressable
       onPress={press}
       style={({ pressed }) => pressed && styles.pressedIcon}
     >
-      <Ionicons name="star" size={24} color="white" />
+      <Ionicons name={name} size={21} color={color} />
     </Pressable>
   );
 }

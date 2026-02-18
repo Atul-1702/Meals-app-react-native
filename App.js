@@ -7,6 +7,7 @@ import MealsOverViewScreen from "./screens/MealsOverviewScreen";
 import MealDetailsScreen from "./screens/MealDetailsScreen";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import FavouriteScreen from "./screens/FaouriteScreen";
+import FavouriteContextComponent from "./store/context/favourite-context";
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -19,7 +20,7 @@ function NestedNaviation() {
           backgroundColor: "#351401",
         },
         headerTintColor: "white",
-        contentStyle: { backgroundColor: "#3f2f25" },
+        sceneStyle: { backgroundColor: "#3f2f25" },
         drawerContentStyle: { backgroundColor: "#351401" },
         drawerInactiveTintColor: "white",
         drawerActiveTintColor: "pink",
@@ -31,38 +32,42 @@ function NestedNaviation() {
         component={CategoryScreen}
         options={{ title: "All Category" }}
       />
-      <Drawer.Screen name="Favourite Screen" component={FavouriteScreen} />
+      <Drawer.Screen name="Favourite Meals" component={FavouriteScreen} />
     </Drawer.Navigator>
   );
 }
 
 export default function App() {
   return (
-    <View style={styles.appContainer}>
-      <StatusBar style="light" />
-
-      <NavigationContainer>
-        <Stack.Navigator
-          screenOptions={{
-            headerStyle: {
-              backgroundColor: "#351401",
-            },
-            headerTintColor: "white",
-            contentStyle: { backgroundColor: "#3f2f25" },
-          }}
-        >
-          <Stack.Screen
-            name="MealsCategory"
-            component={NestedNaviation}
-            options={{
-              headerShown: false,
+    <FavouriteContextComponent>
+      <View style={styles.appContainer}>
+        <StatusBar style="light" />
+        <NavigationContainer>
+          <Stack.Navigator
+            screenOptions={{
+              headerStyle: {
+                backgroundColor: "#351401",
+              },
+              headerTintColor: "white",
+              contentStyle: { backgroundColor: "#3f2f25" },
             }}
-          />
-          <Stack.Screen name="MealsOverview" component={MealsOverViewScreen} />
-          <Stack.Screen name="MealDetails" component={MealDetailsScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </View>
+          >
+            <Stack.Screen
+              name="MealsCategory"
+              component={NestedNaviation}
+              options={{
+                headerShown: false,
+              }}
+            />
+            <Stack.Screen
+              name="MealsOverview"
+              component={MealsOverViewScreen}
+            />
+            <Stack.Screen name="MealDetails" component={MealDetailsScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </View>
+    </FavouriteContextComponent>
   );
 }
 

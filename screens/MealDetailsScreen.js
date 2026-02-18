@@ -9,23 +9,42 @@ import {
 import { MEALS } from "../data/dummy-data";
 import MealProperty from "../components/MealProperty";
 import MealList from "../components/MealDetails/MealList";
-import { useLayoutEffect } from "react";
+import { useContext, useLayoutEffect, useState } from "react";
 import HeaderIcon from "../components/HeaderIcon";
+import { FavouriteContext } from "../store/context/favourite-context";
 function MealDetailsScreen({ route, navigation }) {
   const mealId = route.params.mealId;
+  const favoriteMealCtx = useContext(FavouriteContext);
   const mealDetails = MEALS.find((m) => {
     return m.id == mealId;
   });
+  const [isFavMeal, setIsFavMeal] = useState(false);
+  useState(() => {
+    setIsFavMeal(favoriteMealCtx.id.includes(mealId));
+  }, []);
+
   function onHeaderButtonPress() {
-    console.log("Pressed");
+    if (isFavMeal) {
+      favoriteMealCtx.removeFavourite(mealId);
+      setIsFavMeal(false);
+    } else {
+      favoriteMealCtx.addFavorite(mealId);
+      setIsFavMeal(true);
+    }
   }
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => {
-        return <HeaderIcon press={onHeaderButtonPress} />;
+        return (
+          <HeaderIcon
+            name={isFavMeal ? "star" : "star-outline"}
+            color={isFavMeal ? "red" : "white"}
+            press={onHeaderButtonPress}
+          />
+        );
       },
     });
-  }, [navigation]);
+  }, [navigation, isFavMeal]);
 
   return (
     <ScrollView>
